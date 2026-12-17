@@ -13,6 +13,7 @@
   --ui-muted-foreground: light-dark(#525252, #c6c6c6);
   --ui-border: light-dark(#e0e0e0, #393939);
   --ui-input: light-dark(#8d8d8d, #6f6f6f);
+  --ui-line: light-dark(#6f6f6f, #8d8d8d);
   --ui-primary: #0f62fe;
   --ui-primary-foreground: #ffffff;
   --ui-destructive: light-dark(#da1e28, #fa4d56);
@@ -53,6 +54,7 @@
   --color-muted-foreground: var(--ui-muted-foreground);
   --color-border: var(--ui-border);
   --color-input: var(--ui-input);
+  --color-line: var(--ui-line);
   --color-primary: var(--ui-primary);
   --color-primary-foreground: var(--ui-primary-foreground);
   --color-destructive: var(--ui-destructive);
@@ -467,4 +469,54 @@
       color: light-dark(#c6c6c6, #525252);
     }
   }
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eq-bar {
+    animation: eq-bar 1.2s ease-in-out infinite;
+    transform-origin: bottom;
+  }
+}
+
+.lane-key:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: -2px;
+}
+
+[data-slot="slider-control"] {
+  height: 2rem;
+}
+
+[data-slot="slider-track"] {
+  background: var(--ui-line);
+}
+
+[data-slot="slider-thumb"] {
+  width: 26px;
+  height: 26px;
+}
+
+[data-slot="switch"] {
+  width: 44px;
+  height: 24px;
+}
+
+[data-slot="switch-thumb"] {
+  width: 18px;
+  height: 18px;
+}
+
+.game-board:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: -2px;
 }

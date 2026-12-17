@@ -2,10 +2,7 @@ import { NavLink, Outlet } from "react-router";
 
 import { cn } from "../lib/cn.ts";
 
-const links = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-];
+const links: { to: string; label: string }[] = [];
 
 export const Layout = () => (
   <div className="flex min-h-dvh flex-col">
@@ -14,7 +11,7 @@ export const Layout = () => (
         to="/"
         className="flex items-center px-4 text-sm font-semibold tracking-[0.1px] whitespace-nowrap text-[#f4f4f4] no-underline hover:text-[#f4f4f4] hover:no-underline md:pr-8"
       >
-        Cafe Project
+        Beatline
       </NavLink>
       {links.length > 1 && (
         <nav className="flex min-w-0 items-stretch overflow-x-auto">
